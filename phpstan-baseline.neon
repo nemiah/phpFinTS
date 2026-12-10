@@ -309,7 +309,7 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$response of method Fhp\\Tests\\Unit\\FinTsTestCase\:\:expectMessage\(\) expects string, array\|string given\.$#'
 			identifier: argument.type
-			count: 13
+			count: 15
 			path: Tests/Unit/Integration/Atruvia/SendTransferVoPTest.php
 
 		-
