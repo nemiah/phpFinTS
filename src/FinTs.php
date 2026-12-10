@@ -421,16 +421,16 @@ class FinTs
                 return;
             }
             if ($confirmationRequest = VopHelper::checkVopConfirmationRequired($response, $hkvpp->getSegmentNumber())) {
-                $action->setVopConfirmationRequest($confirmationRequest);
-                if ($action->needsTan()) {
-                    if ($confirmationRequest->getVerificationResult() === VopVerificationResult::CompletedFullMatch) {
-                        // If someone hits this branch in practice, we can implement it.
-                        throw new UnsupportedException('Combined VOP match confirmation and TAN request');
-                    }
+                if (!$action->needsTan()) {
+                    $action->setVopConfirmationRequest($confirmationRequest);
+                } elseif ($confirmationRequest->getVerificationResult() !== VopVerificationResult::CompletedFullMatch) {
                     throw new UnexpectedResponseException(
                         'Unexpected TAN request on VOP result: ' . $confirmationRequest->getVerificationResult()
                     );
                 }
+                // Otherwise, the bank omitted the code 3091 (VOP_AUSFUEHRUNGSAUFTRAG_NICHT_BENOETIGT) on a full match,
+                // but already started the TAN process for the action. There is nothing left for the user to confirm,
+                // so we proceed with the TAN like in the 3091 case, instead of sending HKVPA.
             }
         }
 
