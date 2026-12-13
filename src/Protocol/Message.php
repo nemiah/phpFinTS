@@ -345,7 +345,7 @@ class Message
             $signatureHeaderAsExpected = reset($result->plainSegments) instanceof HNSHKv4;
 
             if ($signatureHeaderAsExpected xor $signatureFooterAsExpected) {
-                throw new \InvalidArgumentException("Expected first segment to be HNSHK and last segement to be HNSHA or both to be absent: $rawMessage");
+                throw new \InvalidArgumentException("Expected first segment to be HNSHK and last segment to be HNSHA or both to be absent: $rawMessage");
             }
 
             if ($signatureHeaderAsExpected) {

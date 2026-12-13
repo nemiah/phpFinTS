@@ -10,6 +10,10 @@ A PHP library implementing the following functions of the FinTS/HBCI protocol:
  * Get credit card transactions (see [below](#credit-card-transactions))
  * Execute direct debit
  * Execute transfer
+ * Execute SEPA instant transfers (`Fhp\Action\SendSEPARealtimeTransfer`) and check their status (`GetSEPARealtimeTransferStatus`)
+ * Execute international transfers (`Fhp\Action\SendInternationalCreditTransfer`)
+ * Get securities holdings (`Fhp\Action\GetDepotAufstellung`)
+ * Verification of Payee (see [below](#verification-of-payee-vop))
  * Note that any other functions mentioned in
    [section C of the specification](https://www.hbci-zka.de/dokumente/spezifikation_deutsch/fintsv3/FinTS_3.0_Messages_Geschaeftsvorfaelle_2015-08-07_final_version.pdf)
    should be relatively straightfoward to implement.
@@ -85,6 +89,12 @@ that:
    served much older transactions when asked for them in windows of the permitted width.
  * Transactions in a foreign currency additionally report the original amount, its currency and the
    exchange rate that was applied.
+
+## Verification of Payee (VoP)
+
+Some banks check the payee name against the IBAN before a transfer is executed. After `FinTs::execute()`, check
+`$action->needsVopConfirmation()`: if it is `true`, show the result of the check to the user and, once they agreed,
+call `FinTs::confirmVop($action)`. See [Samples/vop.php](Samples/vop.php) for a complete example.
 
 ## Banks with special needs
 

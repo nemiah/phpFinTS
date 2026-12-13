@@ -22,7 +22,7 @@ class Transaction
      * Array keys are identifiers like "SVWZ" for the main description.
      * @var string[]
      */
-    protected array $structuredDescription;
+    protected array $structuredDescription = [];
 
     protected string $bankCode;
     protected string $accountNumber;

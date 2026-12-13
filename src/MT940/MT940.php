@@ -75,7 +75,9 @@ class MT940
                     // short form for better handling
                     $trx = &$result[$soaDate]['transactions'];
 
-                    preg_match('/^\d{6}(\d{4})?(C|D|RC|RD)([A-Z]{1})?([^N]+)N/', $transaction, $trxMatch);
+                    if (preg_match('/^\d{6}(\d{4})?(C|D|RC|RD)([A-Z]{1})?([^N]+)N/', $transaction, $trxMatch) !== 1) {
+                        throw new MT940Exception('cd mark not found in: ' . $transaction);
+                    }
                     if ($trxMatch[2] === 'C' || $trxMatch[2] === 'RC') {
                         $trx[count($trx)]['credit_debit'] = static::CD_CREDIT;
                     } elseif ($trxMatch[2] === 'D' || $trxMatch[2] === 'RD') {
