@@ -41,7 +41,7 @@ described below and implemented in `Fhp\Syntax`.
 
 The **protocol** specifies which messages a client can send (requests) and how the server can respond to them (responses).
 There is exactly one response per request, the client needs to wait for the response before sending another request.
-While FinTs is specified independently of the underlying transport layer, all banks use TLS 3.0 in practice, so it's
+While FinTs is specified independently of the underlying transport layer, all banks use TLS (1.2 or 1.3) in practice, so it's
 very similar to HTTPS and the server addresses are given as `https://` URIs as well.
 
 The most basic protocol is the **dialog** (see [Formals], implemented in `Fhp\Protocol\DialogInitialization` and `FinTs`),
@@ -57,7 +57,7 @@ currently there are none).
 Separately from the FinTS specification, this library implements a **user-facing API** in `Fhp\Model` (in addition to
 the `FinTs` class and the `Fhp\Action` namespace) to provide a simpler and more stable interface over time.
 
-NOTE: The PHP namespaces `DataElementGroups`, `Dialog` and `Response` (and their contents) are deprecated.
+NOTE: The PHP namespaces `DataElementGroups`, `Dialog` and `Response` (and their contents) have been removed.
 
 
 ## Segment/DEG schema
@@ -187,7 +187,7 @@ To minify the impact on these accounts (undesired transactions, account locks du
 integration testing (against fake backends) has proven very useful (in addition to the usual regression-catching
 benefits of those tests).
 
-The `CLILogger` class can be used to record requests/responses during a (manually scripted) dialog with the bank.
+The `Fhp\Tests\CLILogger` class can be used to record requests/responses during a (manually scripted) dialog with the bank.
 The recorded messages can then be filled into a `PhpUnit` test.
 When used through `FinTs::setLogger()`, the logger already replaces the most important sensitive values
 (username, PIN, ...) with placeholders.
@@ -196,5 +196,5 @@ in transactions, descriptions of transactions, etc.).
 In order to remove this information, it is advisable not to change the overall length (i.e. using the `Ins` mode in the
 code editor to overwrite it with some dummy data), because the wire format hard-codes the length of subsequent data in
 various places and simply removing it would result in parsing failures.
-For examples, see `Tests\Fhp\Integration\...`.
+For examples, see `Fhp\Tests\Unit\Integration\...`.
  
