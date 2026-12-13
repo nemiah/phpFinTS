@@ -218,8 +218,8 @@ class CAMT
         $reversalIndicator = (string) ($entry->xpath('.//c:RvslInd')[0] ?? 'false');
         $isStorno = strtolower($reversalIndicator) === 'true';
 
-        // Get status - check if booked or pending
-        $status = (string) ($entry->xpath('.//c:Sts')[0] ?? 'BOOK');
+        // Get status - check if booked or pending (camt.*.08 nests it as <Sts><Cd>, older versions use plain <Sts>)
+        $status = (string) ($entry->xpath('.//c:Sts/c:Cd')[0] ?? $entry->xpath('.//c:Sts')[0] ?? 'BOOK');
         $booked = strtoupper($status) === 'BOOK';
 
         // Parse transaction details
